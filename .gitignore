@@ -48,3 +48,6 @@ Thumbs.db
 
 # Test files
 test_*.py.bak
+
+# Album art thumbnails + Shuffle mosaic (rebuilt on the Pi)
+cache/

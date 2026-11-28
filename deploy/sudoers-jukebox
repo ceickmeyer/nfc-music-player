@@ -1,0 +1,2 @@
+# /etc/sudoers.d/jukebox (mode 0440): lets the player cut off AirPlay when a sticker or web click takes over
+cody ALL=(root) NOPASSWD: /usr/bin/systemctl restart shairport-sync
