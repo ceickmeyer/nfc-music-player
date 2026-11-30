@@ -6,6 +6,7 @@
   {"name": "WOWD", "freq": "94.3", "tagline": "Takoma Radio", "url": "https://wowd.broadcasttool.stream/stream"},
   {"name": "WHUR", "freq": "96.3", "tagline": "Howard University Radio", "url": "http://whur.streamon.fm:8000/WHUR-48k.aac"},
   {"name": "WHUR World", "freq": "96.3", "tagline": "HD2 · Global Black music", "url": "http://whurhd2.streamon.fm:8000/WHURHD2-48k.aac"},
+  {"name": "Hot 99.5", "freq": "99.5", "tagline": "Pop & Top 40", "url": "https://stream.revma.ihrhls.com/zc2509"},
   {"name": "DC101", "freq": "101.1", "tagline": "Alternative Rock", "url": "https://stream.revma.ihrhls.com/zc2525"},
   {"name": "WTOP", "freq": "103.5", "tagline": "News, Traffic & Weather", "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/WTOPFM.mp3"},
   {"name": "The Gamut", "freq": "820 AM", "tagline": "Freeform", "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/WWFDAM.mp3"},
