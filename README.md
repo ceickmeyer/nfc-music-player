@@ -6,7 +6,7 @@ An NFC-controlled music player that plays albums from a USB drive when you place
 
 - **Physical Music Control**: Place NFC stickers to instantly play albums
 - **Shuffle Support**: Configure albums to play in shuffled order
-- **Internet Radio**: Live DC-area stations (WAMU, WPFW, WETA, WTOP, …) from the web page or a sticker
+- **Internet Radio**: Live DC-area stations (WAMU, WPFW, WTMD, WTOP, …) from the web page or a sticker
 - **Plug & Play**: Just connect your USB drive with MP3 albums
 - **Activity Logging**: Track what's been played and when
 - **Auto-start**: Runs automatically on boot
