@@ -151,6 +151,8 @@ input[type=range]{width:110px;accent-color:var(--accent)}
 h2{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0;padding:18px 16px 0;max-width:1100px;margin:auto}
 .radio{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:16px;padding:10px 16px 14px;max-width:1100px;margin:auto;scrollbar-width:none}
 .radio::-webkit-scrollbar{display:none}
+@media (max-width:699px){.radio{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),#0000);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),#0000)}}
+@media (min-width:700px){.radio{flex-wrap:wrap;overflow:visible}}
 .st{all:unset;cursor:pointer;flex:0 0 auto;width:132px;scroll-snap-align:start;border-radius:14px;padding:12px 12px 11px;background:var(--card);box-shadow:0 0 0 1px var(--line),0 1px 2px #0001;position:relative;transition:transform .12s;--h:200}
 .st:active{transform:scale(.96)}
 .st::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0;background:hsl(var(--h) 60% 50%)}
@@ -193,6 +195,7 @@ fetch('/api/stations').then(r=>r.json()).then(list=>{
     b.append(f,c,t,l);b.onclick=()=>post('/api/radio',{station:s.name});
     box.appendChild(b);stations[s.name]=b;
   }
+  box.addEventListener('wheel',e=>{if(box.scrollWidth>box.clientWidth&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){box.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
   refresh();
 });
 fetch('/api/albums').then(r=>r.json()).then(list=>{
