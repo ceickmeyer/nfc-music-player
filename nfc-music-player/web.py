@@ -1,4 +1,4 @@
-"""Tiny web UI for the jukebox: a tile per album, tap to play. Stdlib only."""
+"""Tiny web UI for the jukebox: a radio strip and a tile per album, tap to play. Stdlib only."""
 import glob
 import hashlib
 import io
@@ -148,9 +148,25 @@ button.c{border:0;background:var(--card);color:var(--fg);box-shadow:0 0 0 1px va
 button.c:disabled{opacity:.35}
 button.c.stop{background:var(--accent);color:#fff;box-shadow:none}
 input[type=range]{width:110px;accent-color:var(--accent)}
+h2{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0;padding:18px 16px 0;max-width:1100px;margin:auto}
+.radio{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:16px;padding:10px 16px 14px;max-width:1100px;margin:auto;scrollbar-width:none}
+.radio::-webkit-scrollbar{display:none}
+.st{all:unset;cursor:pointer;flex:0 0 auto;width:132px;scroll-snap-align:start;border-radius:14px;padding:12px 12px 11px;background:var(--card);box-shadow:0 0 0 1px var(--line),0 1px 2px #0001;position:relative;transition:transform .12s;--h:200}
+.st:active{transform:scale(.96)}
+.st::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0;background:hsl(var(--h) 60% 50%)}
+.st .fq{font:700 22px/1 ui-rounded,-apple-system,system-ui,sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:hsl(var(--h) 55% 42%)}
+@media (prefers-color-scheme:dark){.st .fq{color:hsl(var(--h) 70% 68%)}}
+.st .cs{margin-top:6px;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st .tg{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st.on{box-shadow:0 0 0 3px var(--accent),0 4px 14px #0003}
+.st .live{display:none;position:absolute;top:10px;right:10px;font:700 10px/1 system-ui,sans-serif;letter-spacing:.06em;color:#fff;background:var(--accent);border-radius:4px;padding:3px 5px}
+.st.on .live{display:block}
+.grid{padding-top:10px}
 @media (max-width:520px){input[type=range]{display:none}}
 </style></head><body>
 <header><h1>Jukebox</h1><div id="air"></div></header>
+<section id="radio-sec" hidden><h2>Radio · DC</h2><div class="radio" id="radio"></div></section>
+<h2>Albums</h2>
 <main class="grid" id="grid"></main>
 <div class="bar"><div class="in">
   <div class="np"><b id="np-a">Nothing playing</b><span id="np-s">Tap an album or place a sticker</span></div>
@@ -163,7 +179,22 @@ const $=id=>document.getElementById(id);
 const post=(u,b)=>fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b||{})}).then(r=>r.json()).then(render).catch(()=>{});
 function hue(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return h}
 function ini(n){return n.replace(/^the /i,'').split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase()}
-let tiles={},volDrag=false;
+let tiles={},stations={},volDrag=false;
+fetch('/api/stations').then(r=>r.json()).then(list=>{
+  if(!list.length)return;
+  const box=$('radio');$('radio-sec').hidden=false;
+  for(const s of list){
+    const b=document.createElement('button');b.className='st';b.setAttribute('aria-label','Play '+s.name+' radio');
+    b.style.setProperty('--h',hue(s.name));
+    const f=document.createElement('div');f.className='fq';f.textContent=s.freq||'📻';
+    const c=document.createElement('div');c.className='cs';c.textContent=s.name;
+    const t=document.createElement('div');t.className='tg';t.textContent=s.tagline||'';
+    const l=document.createElement('span');l.className='live';l.textContent='LIVE';
+    b.append(f,c,t,l);b.onclick=()=>post('/api/radio',{station:s.name});
+    box.appendChild(b);stations[s.name]=b;
+  }
+  refresh();
+});
 fetch('/api/albums').then(r=>r.json()).then(list=>{
   const g=$('grid');
   for(const a of list){
@@ -185,11 +216,13 @@ fetch('/api/albums').then(r=>r.json()).then(list=>{
 });
 function render(s){
   if(!s||s.error)return;
-  for(const [n,t] of Object.entries(tiles))t.classList.toggle('on',n===s.album);
-  $('np-a').textContent=s.album||'Nothing playing';
+  for(const [n,t] of Object.entries(tiles))t.classList.toggle('on',!s.radio&&n===s.album);
+  for(const [n,t] of Object.entries(stations))t.classList.toggle('on',!!s.radio&&n===s.album);
+  $('np-a').textContent=s.album?(s.radio?'📻 '+s.album+(s.freq?' '+s.freq:''):s.album):'Nothing playing';
   const src=s.source==='tag'?'sticker':s.source==='web'?'web':'';
-  $('np-s').textContent=s.album?((s.paused?'Paused for AirPlay · ':'')+(s.song||'').replace(/\.mp3$/i,'').replace(/\s*\[[^\]]+\]$/,'')+(src?' · '+src:'')):(s.airplay?'AirPlay is playing':'Tap an album or place a sticker');
-  $('stop').disabled=!s.album;$('skip').disabled=!s.album||s.paused;
+  const what=s.radio?(s.song||s.tagline||'Live radio'):(s.song||'').replace(/\.mp3$/i,'').replace(/\s*\[[^\]]+\]$/,'');
+  $('np-s').textContent=s.album?((s.paused?'Paused for AirPlay · ':'')+what+(src?' · '+src:'')):(s.airplay?'AirPlay is playing':'Tap an album or place a sticker');
+  $('stop').disabled=!s.album;$('skip').disabled=!s.album||s.paused||!!s.radio;
   if(!volDrag)$('vol').value=Math.round(s.volume*100);
   const air=$('air');air.replaceChildren();
   if(s.airplay){air.append('📱 AirPlay active ');const d=document.createElement('button');d.className='c';d.style.height='28px';d.textContent='Disconnect';d.onclick=()=>post('/api/airplay/disconnect');air.append(d)}
@@ -230,6 +263,8 @@ def make_handler(ctl):
                 return self._send(200, PAGE, 'text/html; charset=utf-8')
             if path == '/api/albums':
                 return self._send(200, ctl.albums())
+            if path == '/api/stations':
+                return self._send(200, ctl.station_list())
             if path == '/api/state':
                 return self._send(200, ctl.state())
             if path.startswith('/art/'):
@@ -265,6 +300,9 @@ def make_handler(ctl):
             if path == '/api/play':
                 if not ctl.web_play(str(body.get('album', ''))):
                     return self._send(404, {'error': 'album not found'})
+            elif path == '/api/radio':
+                if not ctl.web_play_station(str(body.get('station', ''))):
+                    return self._send(404, {'error': 'station not found or mpv missing'})
             elif path == '/api/stop':
                 ctl.web_stop()
             elif path == '/api/skip':

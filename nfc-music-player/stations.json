@@ -1,0 +1,13 @@
+[
+  {"name": "WAMU", "freq": "88.5", "tagline": "NPR News", "url": "https://wamu.cdnstream1.com/wamu.mp3"},
+  {"name": "WPFW", "freq": "89.3", "tagline": "Jazz & Justice", "url": "http://stations.pacifica.org:7267/wpfw_128"},
+  {"name": "WMUC", "freq": "90.5", "tagline": "UMD College Radio", "url": "http://wmuc.umd.edu:8000/wmuc-hq"},
+  {"name": "WETA", "freq": "90.9", "tagline": "Classical", "url": "https://weta.streamguys1.com/wetaclassical-icy"},
+  {"name": "WOWD", "freq": "94.3", "tagline": "Takoma Radio", "url": "https://wowd.broadcasttool.stream/stream"},
+  {"name": "WHUR", "freq": "96.3", "tagline": "Howard University Radio", "url": "http://whur.streamon.fm:8000/WHUR-48k.aac"},
+  {"name": "WHUR World", "freq": "96.3", "tagline": "HD2 · Global Black music", "url": "http://whurhd2.streamon.fm:8000/WHURHD2-48k.aac"},
+  {"name": "DC101", "freq": "101.1", "tagline": "Alternative Rock", "url": "https://stream.revma.ihrhls.com/zc2525"},
+  {"name": "WTOP", "freq": "103.5", "tagline": "News, Traffic & Weather", "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/WTOPFM.mp3"},
+  {"name": "The Gamut", "freq": "820 AM", "tagline": "Freeform", "url": "https://playerservices.streamtheworld.com/api/livestream-redirect/WWFDAM.mp3"},
+  {"name": "WGTB", "freq": "Web", "tagline": "Georgetown Radio", "url": "https://s4.radio.co/sbeba14c92/listen"}
+]

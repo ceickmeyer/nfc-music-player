@@ -6,6 +6,7 @@ An NFC-controlled music player that plays albums from a USB drive when you place
 
 - **Physical Music Control**: Place NFC stickers to instantly play albums
 - **Shuffle Support**: Configure albums to play in shuffled order
+- **Internet Radio**: Live DC-area stations (WAMU, WPFW, WETA, WTOP, …) from the web page or a sticker
 - **Plug & Play**: Just connect your USB drive with MP3 albums
 - **Activity Logging**: Track what's been played and when
 - **Auto-start**: Runs automatically on boot
@@ -84,6 +85,7 @@ Current Raspberry Pi OS (Bookworm/Debian 13) blocks plain `pip3 install` system-
 ```bash
 sudo apt update
 sudo apt install -y python3-pip git python3-pygame python3-mutagen samba samba-common-bin exfatprogs
+sudo apt install -y --no-install-recommends mpv   # plays the internet radio streams
 sudo pip3 install --break-system-packages mfrc522
 ```
 
@@ -224,6 +226,19 @@ The `config.json` file stores your settings:
 3. Either:
    - Re-run `python3 generate_config.py` to add it interactively
    - Or manually edit `config.json` and restart the service
+
+### Internet Radio
+
+Stations live in `stations.json` (name, dial position, tagline, stream URL) and show up as a
+"Radio · DC" strip above the albums on the web page. They play through `mpv`, since pygame can't
+play streams; the player hands the sound card over the same way it does for AirPlay.
+
+To put a station on a sticker, map the tag to it in `config.json`:
+```json
+"584185431776": {"station": "WAMU"}
+```
+Taking the sticker off stops the radio. AirPlay pauses the radio and tunes back in when it ends.
+Stream URLs can be found on [Radio Browser](https://www.radio-browser.info/).
 
 ## 🔧 Troubleshooting
 
